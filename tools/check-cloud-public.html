@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><title>Cloud public check</title><pre id="result">RUNNING</pre>
+<iframe id="draw" src="/"></iframe>
+<script>
+const result = document.querySelector('#result');
+document.querySelector('#draw').onload = async function () {
+  const win = this.contentWindow;
+  await new Promise(resolve => setTimeout(resolve, 3500));
+  const status = win.document.querySelector('#authStatus').textContent;
+  let database = 'not loaded';
+  try {
+    const snapshot = await win.firebase.database().ref('program').once('value');
+    database = snapshot.val() === null ? 'empty' : 'ready';
+  } catch (error) { database = error.message; }
+  result.textContent = JSON.stringify({ status, database, firebase: typeof win.firebase, cloud: typeof win.CloudStore });
+};
+</script>

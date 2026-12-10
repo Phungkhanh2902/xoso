@@ -1,0 +1,73 @@
+<!doctype html><meta charset="utf-8"><title>Draw checks</title>
+<pre id="result">RUNNING</pre><iframe src="../dist/index.html" width="1200" height="900"></iframe>
+<script>
+const output = document.querySelector('#result');
+document.querySelector('iframe').onload = async function () {
+  const win = this.contentWindow;
+  let previous, previousLanguage;
+  try {
+    previous = win.localStorage.getItem('lucky-draw-v2');
+    previousLanguage = win.localStorage.getItem('lucky-draw-language');
+    const assert = (condition, message) => { if (!condition) throw Error(message); };
+    const doc = win.document;
+    assert(doc.querySelector('#drawSlots img'), 'Initial portrait missing');
+    assert(!doc.querySelector('#winnerDialog'), 'Winner popup still exists');
+    win.eval('state = structuredClone(defaultState); state.prizes[0].quantity = 7; state.prizes[0].drawQuantity = 3; state.prizes[1].quantity = 8; state.prizes[1].drawQuantity = 2; render(); renderDrawSlots();');
+    assert(doc.querySelectorAll('#drawSlots img').length === 3, 'Idle slot count');
+    doc.querySelector('#languageBtn').click();
+    assert(doc.documentElement.lang === 'zh-CN', 'Chinese document language missing');
+    assert(doc.querySelector('#settingsBtn').textContent.includes('设置'), 'Static Chinese translation missing');
+    assert(doc.querySelector('#batchSize').textContent.includes('每轮'), 'Dynamic Chinese translation missing');
+    assert(doc.querySelector('#prizeSelect').textContent.includes('一等奖'), 'Prize Chinese translation missing');
+    assert(doc.querySelector('#soundLabel').textContent.includes('声音'), 'Audio Chinese translation missing');
+    doc.querySelector('#languageBtn').click();
+    assert(doc.documentElement.lang === 'vi', 'Vietnamese switch back failed');
+    doc.querySelector('#settingsBtn').click();
+    assert(doc.querySelector('.prize-draw-quantity').value === '3', 'Per-prize batch count missing');
+    doc.querySelector('.prize-draw-quantity').value = '5';
+    doc.querySelector('#saveSettingsBtn').click();
+    assert(doc.querySelector('#batchSize').textContent === '5 người/lượt', 'Per-prize batch setting did not show');
+    assert(JSON.parse(win.localStorage.getItem('lucky-draw-v2')).prizes[0].drawQuantity === 5, 'Per-prize batch not persisted');
+    const secondPrizeId = win.eval('state.prizes[1].id');
+    doc.querySelector('#prizeSelect').value = secondPrizeId;
+    doc.querySelector('#prizeSelect').dispatchEvent(new Event('change', { bubbles: true }));
+    assert(doc.querySelector('#batchSize').textContent === '2 người/lượt', 'Changing prize did not change batch count');
+    assert(doc.querySelectorAll('#drawSlots img').length === 2, 'Prize-specific idle slot count');
+    win.eval('state.selectedPrizeId = state.prizes[0].id; render(); renderDrawSlots();');
+    win.requestAnimationFrame = callback => win.setTimeout(() => callback(win.performance.now()), 16);
+    win.matchMedia = () => ({ matches: false });
+    const spin = win.eval('spin()');
+    assert(doc.querySelector('#prizeSelect').disabled && doc.querySelector('#settingsBtn').disabled && doc.querySelector('#drawBtn').disabled, 'Controls unlocked during draw');
+    assert(doc.querySelector('#drawSlots').classList.contains('is-spinning'), 'No spinning portraits');
+    assert(!doc.querySelector('#drawSlots .draw-person-info strong'), 'Codes exposed during draw');
+    await new Promise(resolve => setTimeout(resolve, 1900));
+    assert(doc.querySelectorAll('#drawSlots .is-locked').length >= 1, 'First winner was not revealed separately');
+    assert(doc.querySelectorAll('#drawSlots .is-cycling').length >= 1, 'Remaining portraits stopped too early');
+    const firstLockedCard = doc.querySelector('#drawSlots .is-locked');
+    const firstLockedImage = firstLockedCard.querySelector('img').src;
+    await new Promise(resolve => setTimeout(resolve, 1600));
+    assert(doc.querySelector('#drawSlots .is-locked') === firstLockedCard, 'Locked winner card was recreated');
+    assert(firstLockedCard.querySelector('img').src === firstLockedImage, 'Locked winner image changed');
+    assert(doc.querySelectorAll('#drawSlots .is-cycling').length >= 1, 'Remaining portraits stopped before the next reveal');
+    await spin;
+    assert(win.eval('state.winners.length') === 5, 'Wrong batch result count');
+    assert(win.eval('new Set(state.winners.map(w => w.code)).size') === 5, 'Duplicate winners');
+    assert(doc.querySelectorAll('#drawSlots .draw-person-info strong').length === 5, 'Inline codes missing');
+    assert(!doc.querySelector('dialog[open]'), 'Popup opened after draw');
+    const images = [...doc.querySelectorAll('#drawSlots img')];
+    await Promise.all(images.map(img => img.decode()));
+    assert(images.every(img => img.naturalWidth === 512), 'JPG portraits did not load');
+    await win.eval('spin()');
+    assert(win.eval('state.winners.length') === 7, 'Remaining slots not respected');
+    doc.querySelector('#undoBtn').click();
+    assert(win.eval('state.winners.length') === 5, 'Batch undo failed');
+    output.textContent = 'PASS: Vietnamese/Chinese switching covers static and dynamic UI; per-prize settings persist; sequential reveal, slot limit and batch undo pass.';
+  } catch (error) { output.textContent = 'FAIL: ' + error.stack; }
+  finally {
+    if (previous === null) win.localStorage.removeItem('lucky-draw-v2');
+    else if (previous !== undefined) win.localStorage.setItem('lucky-draw-v2', previous);
+    if (previousLanguage === null) win.localStorage.removeItem('lucky-draw-language');
+    else if (previousLanguage !== undefined) win.localStorage.setItem('lucky-draw-language', previousLanguage);
+  }
+};
+</script>

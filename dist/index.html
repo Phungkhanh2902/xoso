@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07111f" />
+    <meta
+      name="description"
+      content="Ứng dụng quay thưởng mã nhân viên trực tiếp, không trùng người trúng."
+    />
+    <title>Vòng quay may mắn</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lobster&family=Montserrat:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2307111f'/%3E%3Cpath d='M32 9l5.8 13.2L52 24l-10.6 9.5L44.3 48 32 40.7 19.7 48l2.9-14.5L12 24l14.2-1.8z' fill='%23ffcc4d'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css?v=tet-22" />
+  </head>
+  <body>
+    <div class="petal-layer" id="petalLayer" aria-hidden="true"></div>
+    <div class="tet-decor" aria-hidden="true">
+      <span class="coin coin-1">福</span>
+      <span class="coin coin-2">春</span>
+    </div>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Vòng quay may mắn - trang chính">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <span>
+            <strong data-i18n="brand">LỘC XUÂN</strong>
+            <small data-i18n="appName">Vòng quay may mắn</small>
+          </span>
+        </a>
+        <div class="topbar-actions">
+          <button class="secondary-button sound-button" id="soundBtn" type="button" aria-pressed="true" title="Bật/tắt nhạc và hiệu ứng âm thanh">♫ <span id="soundLabel">Âm thanh</span></button>
+          <button class="language-button" id="languageBtn" type="button" aria-label="切换中文">中文</button>
+          <span class="tet-badge" data-i18n="tetBadge">TẾT ĐOÀN VIÊN</span>
+          <button class="icon-button" id="fullscreenBtn" type="button" title="Toàn màn hình" aria-label="Toàn màn hình">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5m13 5h5v-5" /></svg>
+          </button>
+          <button class="secondary-button" id="settingsBtn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V21h-4v-.08A1.7 1.7 0 0 0 8.95 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.58 15 1.7 1.7 0 0 0 3 14H3v-4h.08A1.7 1.7 0 0 0 4.6 8.95a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 9 4.58 1.7 1.7 0 0 0 10 3V3h4v.08a1.7 1.7 0 0 0 1.05 1.52 1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06A1.7 1.7 0 0 0 19.42 9 1.7 1.7 0 0 0 21 10v4h-.08A1.7 1.7 0 0 0 19.4 15Z"/></svg>
+            <span data-i18n="settings">Thiết lập</span>
+          </button>
+        </div>
+      </header>
+      <form id="authForm" class="operator-auth" hidden>
+        <span data-i18n="signInToDraw">Đăng nhập quản trị để quay hoặc sửa dữ liệu</span>
+        <input id="operatorEmail" type="email" required autocomplete="username" placeholder="Email quản trị" />
+        <input id="operatorPassword" type="password" required autocomplete="current-password" placeholder="Mật khẩu" />
+        <button type="submit" data-i18n="signIn">Đăng nhập</button>
+      </form>
+      <div id="authStatus" class="auth-status" role="status"></div>
+      <button id="signOutBtn" type="button" hidden data-i18n="signOut">Đăng xuất</button>
+
+      <main>
+        <section class="draw-stage" aria-labelledby="stageTitle">
+          <div class="lantern lantern-left" aria-hidden="true"><span>福</span></div>
+          <div class="lantern lantern-right" aria-hidden="true"><span>禄</span></div>
+          <div class="stage-glow glow-one"></div>
+          <div class="stage-glow glow-two"></div>
+          <h1 id="stageTitle" class="company-title" data-i18n="companyTitle">Cable Tự Động Hóa</h1>
+          <div class="eyebrow"><span></span><b data-i18n="luckySpring">KHAI XUÂN MAY MẮN</b><span></span></div>
+          <div class="draw-controls">
+            <div class="prize-picker-wrap">
+              <select id="prizeSelect" aria-label="Chọn giải thưởng"></select>
+            </div>
+            <div class="batch-picker" aria-label="Số người quay mỗi lượt của giải đang chọn">
+              <span data-i18n="drawing">Đang quay</span>
+              <strong id="batchSize">1 người/lượt</strong>
+            </div>
+          </div>
+          <div class="draw-display" id="drawDisplay" aria-live="polite">
+            <p id="drawMode" class="draw-mode" hidden></p>
+            <div class="display-label" id="displayLabel">ẢNH ĐẠI DIỆN MAY MẮN</div>
+            <div class="draw-slots" id="drawSlots"></div>
+          </div>
+
+          <button class="draw-button" id="drawBtn" type="button">
+            <span class="button-shine"></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.6 5.4L19 10l-5.4 1.6L12 17l-1.6-5.4L5 10l5.4-1.6L12 3Z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg>
+            <span data-i18n="drawNow">QUAY NGAY</span>
+            <kbd>SPACE</kbd>
+          </button>
+          <p class="remaining-text"><strong id="remainingCount">0</strong> <span data-i18n="remainingCodes">mã còn lại trong vòng quay</span></p>
+        </section>
+
+        <section class="content-grid">
+          <article class="panel winners-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="section-kicker" data-i18n="results">KẾT QUẢ</p>
+                <h2 data-i18n="winnerList">Danh sách trúng thưởng</h2>
+              </div>
+              <button class="text-button" id="exportBtn" type="button" data-i18n="exportCsv">Xuất CSV</button>
+            </div>
+            <div class="winner-list" id="winnerList"></div>
+            <div class="empty-state" id="emptyWinners">
+              <div class="empty-icon">☆</div>
+              <p data-i18n="noWinners">Chưa có người trúng thưởng</p>
+              <span data-i18n="resultsAfterDraw">Kết quả sẽ xuất hiện sau mỗi lượt quay</span>
+            </div>
+          </article>
+
+          <aside class="panel stats-panel">
+            <p class="section-kicker" data-i18n="overview">TỔNG QUAN</p>
+            <h2 data-i18n="programInfo">Thông tin chương trình</h2>
+            <div class="stat-list">
+              <div class="stat-row"><span data-i18n="totalEmployees">Tổng nhân viên</span><strong id="totalEmployees">0</strong></div>
+              <div class="stat-row"><span data-i18n="won">Đã trúng</span><strong id="totalWinners">0</strong></div>
+              <div class="stat-row"><span data-i18n="totalPrizes">Tổng suất giải</span><strong id="totalPrizes">0</strong></div>
+            </div>
+            <div class="progress-block">
+              <div><span data-i18n="prizeProgress">Tiến độ trao giải</span><strong id="progressLabel">0%</strong></div>
+              <div class="progress-track"><span id="progressBar"></span></div>
+            </div>
+            <button class="undo-button" id="undoBtn" type="button" disabled data-i18n="undo">Hoàn tác lượt quay gần nhất</button>
+            <button class="clear-results-button" id="clearResultsBtn" type="button" disabled data-i18n="clearResults">Xóa kết quả quay thưởng</button>
+          </aside>
+        </section>
+      </main>
+
+      <footer data-i18n="footer">Chúc mừng năm mới · Vạn sự như ý · Dữ liệu được lưu riêng trên thiết bị này</footer>
+    </div>
+
+    <dialog id="settingsDialog" class="settings-dialog">
+      <form method="dialog" class="dialog-shell" id="settingsForm">
+        <div class="dialog-heading">
+          <div>
+            <p class="section-kicker" data-i18n="programSettings">CẤU HÌNH CHƯƠNG TRÌNH</p>
+            <h2 data-i18n="drawSettings">Thiết lập vòng quay</h2>
+          </div>
+          <button class="close-button" value="cancel" aria-label="Đóng" type="submit">×</button>
+        </div>
+
+        <div class="settings-grid">
+          <section class="settings-section">
+            <div class="settings-title">
+              <div><span class="step">01</span><h3 data-i18n="employeeList">Danh sách nhân viên</h3></div>
+              <span id="employeeDraftCount">0 mã hợp lệ</span>
+            </div>
+            <p class="field-hint" data-i18n-html="employeeHint">Mỗi dòng là một nhân viên. Có thể nhập <b>Mã</b> hoặc <b>Mã, Họ tên</b>.</p>
+            <textarea id="employeeInput" rows="12" placeholder="NV001, Nguyễn Văn An&#10;NV002, Trần Minh Châu&#10;NV003"></textarea>
+            <div class="input-actions">
+              <label class="file-button" for="fileInput" data-i18n="importFile">Nhập file CSV/TXT</label>
+              <input id="fileInput" type="file" accept=".csv,.txt,text/csv,text/plain" />
+              <label class="file-button portrait-folder-button" for="portraitFolderInput" data-i18n="chooseImageFolder">Chọn thư mục ảnh</label>
+              <input id="portraitFolderInput" type="file" accept="image/*" webkitdirectory directory multiple />
+              <button class="link-button" id="loadSampleBtn" type="button" data-i18n="sampleData">Dùng dữ liệu mẫu</button>
+            </div>
+            <p class="portrait-folder-status" id="portraitFolderStatus" data-i18n="noImageFolder">Chưa chọn thư mục ảnh trên máy này</p>
+          </section>
+
+          <section class="settings-section">
+            <div class="settings-title">
+              <div><span class="step">02</span><h3 data-i18n="prizes">Các giải thưởng</h3></div>
+              <button class="add-prize-button" id="addPrizeBtn" type="button" data-i18n="addPrize">+ Thêm giải</button>
+            </div>
+            <p class="field-hint" data-i18n="prizeHint">Mỗi giải có tổng số suất và số người được chọn trong một lượt riêng. Hệ thống tự giảm số người ở lượt cuối nếu số suất còn lại ít hơn.</p>
+            <div class="prize-editor" id="prizeEditor"></div>
+          </section>
+        </div>
+
+        <div class="dialog-footer">
+          <button class="danger-link" id="resetBtn" type="button" data-i18n="resetData">Xóa toàn bộ dữ liệu</button>
+          <div>
+            <button class="cancel-button" value="cancel" type="submit" data-i18n="cancel">Hủy</button>
+            <button class="save-button" id="saveSettingsBtn" value="default" type="submit" data-i18n="saveSettings">Lưu thiết lập</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
+    <canvas id="confetti" aria-hidden="true"></canvas>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="audio.js?v=2"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-database-compat.js"></script>
+    <script src="cloud.js?v=5"></script>
+  <script src="draw-plan.js?v=2"></script>
+  <script src="app.js?v=tet-27"></script>
+  </body>
+</html>

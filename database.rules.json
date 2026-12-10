@@ -1,0 +1,17 @@
+{
+  "rules": {
+    ".read": "auth != null && auth.uid === 'Asp2UqTBXkeH9ASWP9M5QY3aUZ43' && auth.token.email === 'admin@gmail.com'",
+    ".write": "auth != null && auth.uid === 'Asp2UqTBXkeH9ASWP9M5QY3aUZ43' && auth.token.email === 'admin@gmail.com'",
+    "program": {
+      ".read": true,
+      ".write": "auth != null && auth.provider === 'anonymous'",
+      "winners": {
+        "$winnerKey": {
+          ".write": "auth != null && auth.provider === 'anonymous' && !data.exists() && newData.exists()",
+          ".validate": "newData.hasChildren(['code', 'prizeId', 'prizeName', 'wonAt', 'batchId', 'selectionMethod']) && newData.child('code').isString() && newData.child('code').val().length <= 64 && newData.child('prizeId').isString() && newData.child('prizeName').isString() && newData.child('wonAt').isString() && newData.child('batchId').isString() && (newData.child('selectionMethod').val() === 'assigned' || newData.child('selectionMethod').val() === 'random')"
+        }
+      }
+    },
+    "plan": { ".read": true }
+  }
+}
