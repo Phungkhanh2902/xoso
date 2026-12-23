@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#111827">
+  <title>Gửi ảnh nhân viên</title>
+  <link rel="stylesheet" href="/upload.css?v=4">
+</head>
+<body>
+  <main>
+    <header>
+      <a href="/" class="back-link">← Vòng quay may mắn</a>
+      <p class="eyebrow">CABLE TỰ ĐỘNG HÓA</p>
+      <h1>Gửi ảnh nhân viên</h1>
+      <p class="intro" id="intro">Chọn tên trong danh sách và gửi ảnh. Ảnh chỉ được sử dụng sau khi quản trị viên phê duyệt.</p>
+    </header>
+
+    <section class="card" id="uploadCard">
+      <h2 id="manualPhotoHeading" hidden>Thêm hoặc thay ảnh nhân viên</h2>
+      <form id="uploadForm">
+        <label for="employee">Nhân viên trong danh sách</label>
+        <select id="employee" required><option value="">Đang tải danh sách…</option></select>
+        <label for="photo">Ảnh (JPG, PNG hoặc WebP)</label>
+        <input id="photo" type="file" accept="image/jpeg,image/png,image/webp" required>
+        <p class="hint">Ảnh sẽ tự động thu nhỏ và nén xuống dưới 75 KB trước khi tải lên.</p>
+        <div class="crop-editor" id="cropEditor" hidden>
+          <h2>Cắt và xem trước ảnh</h2>
+          <p class="hint" id="cropHint">Kéo ảnh hoặc dùng các phím mũi tên để căn ảnh. Phần trong khung vuông sẽ được gửi.</p>
+          <div class="crop-frame">
+            <canvas id="cropPreview" width="640" height="640" tabindex="0" aria-label="Khung cắt ảnh vuông" aria-describedby="cropHint">Xem trước ảnh đã cắt</canvas>
+            <div class="crop-grid" aria-hidden="true"></div>
+          </div>
+          <div class="crop-controls">
+            <div><label for="cropZoom">Thu phóng</label><input id="cropZoom" type="range" min="1" max="4" step="0.01" value="1"></div>
+            <button id="resetCrop" class="secondary" type="button">Đặt lại</button>
+          </div>
+        </div>
+        <button class="primary" id="submitPhoto" type="submit" disabled>Gửi ảnh chờ duyệt</button>
+      </form>
+      <p id="uploadStatus" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card admin-card">
+      <div class="section-heading"><div><p class="eyebrow">DÀNH CHO QUẢN TRỊ</p><h2>Quản lý nhân viên và ảnh</h2></div><button id="signOut" class="secondary" type="button" hidden>Đăng xuất</button></div>
+      <form id="adminLogin" class="login-form">
+        <label for="adminEmail">Email quản trị</label><input id="adminEmail" type="email" autocomplete="username" required>
+        <label for="adminPassword">Mật khẩu</label><input id="adminPassword" type="password" autocomplete="current-password" required>
+        <button class="secondary" type="submit">Đăng nhập</button>
+      </form>
+      <p id="adminStatus" class="status" role="status" aria-live="polite"></p>
+      <div id="adminPanel" hidden>
+        <div class="stats" id="employeeStats" role="status"></div>
+        <div class="backup-actions">
+          <button class="secondary" id="downloadBackup" type="button">Tải danh sách kèm ảnh (.zip)</button>
+          <button class="secondary" id="restoreBackup" type="button">Khôi phục file backup (.zip)</button>
+          <input id="backupFile" type="file" accept=".zip,application/zip,application/x-zip-compressed" hidden>
+        </div>
+        <form id="addEmployeeForm" class="employee-form">
+          <div><label for="newCode">Mã nhân viên</label><input id="newCode" maxlength="64" required></div>
+          <div><label for="newName">Họ tên</label><input id="newName" required></div>
+          <button class="approve" type="submit">Thêm nhân viên</button>
+        </form>
+        <div class="directory-toolbar">
+          <div><label for="employeeSearch">Tìm nhân viên</label><input id="employeeSearch" type="search" placeholder="Mã hoặc họ tên"></div>
+          <div><label for="photoFilter">Trạng thái ảnh</label><select id="photoFilter">
+            <option value="all">Tất cả</option><option value="approved">Đã có ảnh</option>
+            <option value="pending">Có ảnh chờ duyệt</option><option value="missing">Chưa có ảnh</option>
+          </select></div>
+        </div>
+        <div id="employeeDirectory"></div>
+        <h2 class="queue-title">Ảnh chờ duyệt</h2>
+        <div id="reviewQueue"></div>
+      </div>
+    </section>
+  </main>
+  <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-database-compat.js"></script>
+  <script src="/cloud.js?v=11"></script>
+  <script src="/fflate-0.8.3.js"></script>
+  <script src="/upload.js?v=7"></script>
+</body>
+</html>

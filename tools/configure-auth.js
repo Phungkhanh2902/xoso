@@ -7,7 +7,7 @@ const account = auth.getProjectDefaultAccount(process.cwd());
 if (!account?.tokens?.refresh_token) throw Error('Firebase CLI login required');
 auth.setRefreshToken(account.tokens.refresh_token);
 const client = new Client({ urlPrefix: 'https://identitytoolkit.googleapis.com', apiVersion: 'admin/v2', auth: true });
-const base = '/projects/xoso-51369';
+const base = '/projects/vongquaymaymandien';
 (async () => {
   let config;
   try { config = (await client.get(`${base}/config`)).body; }

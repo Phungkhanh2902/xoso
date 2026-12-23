@@ -1,17 +1,31 @@
 {
   "rules": {
-    ".read": "auth != null && auth.uid === 'Asp2UqTBXkeH9ASWP9M5QY3aUZ43' && auth.token.email === 'admin@gmail.com'",
-    ".write": "auth != null && auth.uid === 'Asp2UqTBXkeH9ASWP9M5QY3aUZ43' && auth.token.email === 'admin@gmail.com'",
+    ".read": "auth != null && auth.uid === 'nqbGfj14EMSDDAB6vvNThbz8o9g2' && auth.token.email === 'admin@gmail.com'",
+    ".write": "auth != null && auth.uid === 'nqbGfj14EMSDDAB6vvNThbz8o9g2' && auth.token.email === 'admin@gmail.com'",
     "program": {
       ".read": true,
-      ".write": "auth != null && auth.provider === 'anonymous'",
       "winners": {
         "$winnerKey": {
           ".write": "auth != null && auth.provider === 'anonymous' && !data.exists() && newData.exists()",
-          ".validate": "newData.hasChildren(['code', 'prizeId', 'prizeName', 'wonAt', 'batchId', 'selectionMethod']) && newData.child('code').isString() && newData.child('code').val().length <= 64 && newData.child('prizeId').isString() && newData.child('prizeName').isString() && newData.child('wonAt').isString() && newData.child('batchId').isString() && (newData.child('selectionMethod').val() === 'assigned' || newData.child('selectionMethod').val() === 'random')"
+          ".validate": "newData.hasChildren(['code', 'prizeId', 'prizeName', 'wonAt', 'batchId']) && newData.child('code').isString() && newData.child('code').val().length <= 64 && newData.child('prizeId').isString() && newData.child('prizeName').isString() && newData.child('wonAt').isString() && newData.child('batchId').isString()"
         }
       }
     },
-    "plan": { ".read": true }
+    "photos": {
+      "published": { ".read": true },
+      "approved": { "$code": { ".read": true } },
+      "pending": {
+        "$submissionId": {
+          ".write": "auth != null && auth.provider === 'anonymous' && !data.exists() && newData.child('uid').val() === auth.uid",
+          ".validate": "newData.hasChildren(['itemCode', 'employeeKey', 'uid', 'createdAt', 'photo'])",
+          "itemCode": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 64" },
+          "employeeKey": { ".validate": "newData.isString() && newData.val().matches(/^[0-9A-Za-z_-]+$/) && newData.parent().parent().parent().parent().child('program').child('employees').child(newData.val()).child('code').val() === newData.parent().child('itemCode').val()" },
+          "uid": { ".validate": "newData.isString()" },
+          "createdAt": { ".validate": "newData.isNumber() && newData.val() <= now" },
+          "photo": { ".validate": "newData.isString() && newData.val().length <= 102423 && newData.val().matches(/^data:image\\/jpeg;base64,[A-Za-z0-9+\\/=]+$/)" },
+          "$other": { ".validate": false }
+        }
+      }
+    }
   }
 }

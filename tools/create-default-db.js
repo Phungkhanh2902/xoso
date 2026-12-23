@@ -6,6 +6,6 @@ const db = require(path.join(root, 'lib/management/database'));
 const account = auth.getProjectDefaultAccount(process.cwd());
 if (!account?.tokens?.refresh_token) throw Error('Firebase CLI login required');
 auth.setRefreshToken(account.tokens.refresh_token);
-db.createInstance('xoso-51369', 'xoso-51369-default-rtdb', db.DatabaseLocation.ASIA_SOUTHEAST1, db.DatabaseInstanceType.DEFAULT_DATABASE)
+db.createInstance('vongquaymaymandien', 'vongquaymaymandien-default-rtdb', db.DatabaseLocation.ASIA_SOUTHEAST1, db.DatabaseInstanceType.DEFAULT_DATABASE)
   .then(instance => console.log(JSON.stringify(instance, null, 2)))
   .catch(error => { console.error(error.message); process.exitCode = 1; });

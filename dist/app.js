@@ -2,12 +2,13 @@ const STORAGE_KEY = "lucky-draw-v2";
 const LANGUAGE_KEY = "lucky-draw-language";
 const translations = {
   vi: {
+    allDrawn: "ĐÃ QUAY HẾT GIẢI",
+    resultTitle: "Kết quả {prize}", spinningTitle: "Đang quay {prize}", drawPrize: "QUAY {prize}",
     chooseImageFolder: "Chọn thư mục ảnh", noImageFolder: "Chưa chọn thư mục ảnh trên máy này", imageFolderSelected: "Đã chọn {folder}: tìm thấy {count} ảnh, khớp {matched} mã nhân viên.",
-    signIn: "Đăng nhập", signOut: "Đăng xuất", signInToDraw: "Đăng nhập quản trị để quay hoặc sửa dữ liệu", emailPlaceholder: "Email quản trị", passwordPlaceholder: "Mật khẩu", noAccess: "Tài khoản này không có quyền điều khiển quay.", loadingCloud: "Đang tải dữ liệu chung...", setupNeeded: "Chưa có dữ liệu chung. Đăng nhập quản trị trên thiết bị đang lưu dữ liệu cũ để chuyển dữ liệu lên.", cloudError: "Không thể kết nối dữ liệu chung", conflict: "Dữ liệu đã đổi trên thiết bị khác. Vui lòng thử lại.",
-    assignedMode: "Trao giải theo danh sách", planError: "Cấu hình chỉ định không hợp lệ. Mở /admin để kiểm tra lại.", reservedOnly: "Nhân viên còn lại đã được dành cho giải khác. Hãy chọn giải khác hoặc sửa /admin.", assigned: "Chỉ định", random: "Ngẫu nhiên", csvMethod: "Cách chọn",
+    loadingCloud: "Đang tải dữ liệu chung...", setupNeeded: "Chưa có dữ liệu chung. Hãy đăng nhập quản trị tại /upload rồi mở lại trang quay.", cloudError: "Không thể kết nối dữ liệu chung", conflict: "Dữ liệu đã đổi trên thiết bị khác. Vui lòng thử lại.",
     title: "Vòng quay may mắn", description: "Ứng dụng quay thưởng mã nhân viên trực tiếp, không trùng người trúng.",
     brand: "LỘC XUÂN", appName: "Vòng quay may mắn", companyTitle: "Cable Tự Động Hóa", tetBadge: "TẾT ĐOÀN VIÊN", settings: "Thiết lập",
-    luckySpring: "KHAI XUÂN MAY MẮN", drawing: "Đang quay", drawNow: "QUAY NGAY", completed: "ĐÃ HOÀN TẤT",
+    luckySpring: "KHAI XUÂN MAY MẮN", drawing: "Sắp quay", drawNow: "QUAY NGAY", completed: "ĐÃ HOÀN TẤT",
     remainingCodes: "mã còn lại trong vòng quay", results: "KẾT QUẢ", winnerList: "Danh sách trúng thưởng",
     exportCsv: "Xuất CSV", noWinners: "Chưa có người trúng thưởng", resultsAfterDraw: "Kết quả sẽ xuất hiện sau mỗi lượt quay",
     overview: "TỔNG QUAN", programInfo: "Thông tin chương trình", totalEmployees: "Tổng nhân viên", won: "Đã trúng",
@@ -16,9 +17,9 @@ const translations = {
     programSettings: "CẤU HÌNH CHƯƠNG TRÌNH", drawSettings: "Thiết lập vòng quay", employeeList: "Danh sách nhân viên",
     employeeHint: "Mỗi dòng là một nhân viên. Có thể nhập <b>Mã</b> hoặc <b>Mã, Họ tên</b>.", importFile: "Nhập file CSV/TXT",
     sampleData: "Dùng dữ liệu mẫu", prizes: "Các giải thưởng", addPrize: "+ Thêm giải",
-    prizeHint: "Mỗi giải có tổng số suất và số người được chọn trong một lượt riêng. Hệ thống tự giảm số người ở lượt cuối nếu số suất còn lại ít hơn.",
+    prizeHint: "Mỗi giải có tổng số suất, số người/lượt và thời gian quay cho mỗi người (giây). Hệ thống tự giảm số người ở lượt cuối nếu số suất còn lại ít hơn.",
     resetData: "Xóa toàn bộ dữ liệu", cancel: "Hủy", saveSettings: "Lưu thiết lập", validCodes: "{count} mã hợp lệ",
-    prizeName: "Tên giải", totalSlots: "Tổng suất", peoplePerTurn: "Người/lượt", moveUp: "Đưa lên", moveDown: "Đưa xuống",
+    prizeName: "Tên giải", totalSlots: "Tổng suất", peoplePerTurn: "Người/lượt", secondsPerPerson: "Giây/người", moveUp: "Đưa lên", moveDown: "Đưa xuống",
     deletePrize: "Xóa giải thưởng", turnCount: "{count} người/lượt", nextTurn: "Lượt tiếp theo: {count} người · Thiết lập riêng cho {prize}.",
     luckyAvatar: "ẢNH ĐẠI DIỆN MAY MẮN", ready: "Sẵn sàng quay", spinning: "Đang quay...", noEmployees: "Không còn nhân viên để quay",
     choosing: "ĐANG CHỌN {count} GƯƠNG MẶT MAY MẮN", chosenProgress: "ĐÃ CHỌN {current}/{total} · CÁC ẢNH CÒN LẠI ĐANG QUAY",
@@ -33,12 +34,13 @@ const translations = {
     choosePrize: "Chọn giải thưởng", close: "Đóng", languageLabel: "切换中文"
   },
   zh: {
+    allDrawn: "所有奖项已抽完",
+    resultTitle: "{prize}抽奖结果", spinningTitle: "正在抽取{prize}", drawPrize: "抽取{prize}",
     chooseImageFolder: "选择头像文件夹", noImageFolder: "此设备尚未选择头像文件夹", imageFolderSelected: "已选择 {folder}：找到 {count} 张图片，匹配 {matched} 个员工编号。",
-    signIn: "登录", signOut: "退出登录", signInToDraw: "请以管理员身份登录以抽奖或修改数据", emailPlaceholder: "管理员邮箱", passwordPlaceholder: "密码", noAccess: "此账号没有抽奖管理权限。", loadingCloud: "正在加载共享数据...", setupNeeded: "暂无共享数据。请在保存旧数据的设备上登录管理员账号完成迁移。", cloudError: "无法连接共享数据", conflict: "其他设备已修改数据，请重试。",
-    assignedMode: "按指定名单颁奖", planError: "指定名单设置无效，请打开 /admin 检查。", reservedOnly: "剩余员工已被保留给其他奖项。请选择其他奖项或修改 /admin 设置。", assigned: "指定", random: "随机", csvMethod: "选择方式",
+    loadingCloud: "正在加载共享数据...", setupNeeded: "暂无共享数据。请在 /upload 登录管理员账户后重新打开抽奖页面。", cloudError: "无法连接共享数据", conflict: "其他设备已修改数据，请重试。",
     title: "幸运抽奖", description: "员工编号在线抽奖应用，中奖人员不重复。",
     brand: "新春好运", appName: "幸运抽奖", companyTitle: "CABLE 自动化", tetBadge: "新春团圆", settings: "设置",
-    luckySpring: "新春幸运抽奖", drawing: "每轮抽取", drawNow: "立即抽奖", completed: "抽奖完成",
+    luckySpring: "新春幸运抽奖", drawing: "即将抽取", drawNow: "立即抽奖", completed: "抽奖完成",
     remainingCodes: "名员工仍在奖池中", results: "抽奖结果", winnerList: "中奖名单",
     exportCsv: "导出 CSV", noWinners: "暂无中奖人员", resultsAfterDraw: "每轮抽奖后结果将显示在这里",
     overview: "概览", programInfo: "活动信息", totalEmployees: "员工总数", won: "已中奖",
@@ -47,9 +49,9 @@ const translations = {
     programSettings: "活动配置", drawSettings: "抽奖设置", employeeList: "员工名单",
     employeeHint: "每行一名员工。可输入<b>编号</b>或<b>编号, 姓名</b>。", importFile: "导入 CSV/TXT",
     sampleData: "使用示例数据", prizes: "奖项设置", addPrize: "+ 添加奖项",
-    prizeHint: "每个奖项可分别设置总名额和每轮抽取人数。若最后一轮剩余名额不足，系统会自动减少抽取人数。",
+    prizeHint: "每个奖项可分别设置总名额、每轮抽取人数和抽取每人的时间（秒）。若最后一轮剩余名额不足，系统会自动减少抽取人数。",
     resetData: "清除全部数据", cancel: "取消", saveSettings: "保存设置", validCodes: "{count} 个有效编号",
-    prizeName: "奖项名称", totalSlots: "总名额", peoplePerTurn: "每轮人数", moveUp: "上移", moveDown: "下移",
+    prizeName: "奖项名称", totalSlots: "总名额", peoplePerTurn: "每轮人数", secondsPerPerson: "秒/人", moveUp: "上移", moveDown: "下移",
     deletePrize: "删除奖项", turnCount: "每轮 {count} 人", nextTurn: "下一轮：{count} 人 · 使用 {prize} 的设置。",
     luckyAvatar: "幸运头像", ready: "准备抽奖", spinning: "抽取中...", noEmployees: "没有可抽取的员工",
     choosing: "正在选择 {count} 位幸运员工", chosenProgress: "已选 {current}/{total} · 其余头像继续滚动",
@@ -88,9 +90,9 @@ const sampleEmployees = Array.from({ length: 100 }, (_, index) => {
 const defaultState = {
   employees: sampleEmployees,
   prizes: [
-    { id: createId(), name: "Giải Nhất", quantity: 1, drawQuantity: 1 },
-    { id: createId(), name: "Giải Nhì", quantity: 2, drawQuantity: 2 },
-    { id: createId(), name: "Giải Ba", quantity: 3, drawQuantity: 3 }
+    { id: createId(), name: "Giải Nhất", quantity: 1, drawQuantity: 1, drawSeconds: 2 },
+    { id: createId(), name: "Giải Nhì", quantity: 2, drawQuantity: 2, drawSeconds: 2 },
+    { id: createId(), name: "Giải Ba", quantity: 3, drawQuantity: 3, drawSeconds: 2 }
   ],
   winners: [],
   selectedPrizeId: null
@@ -98,9 +100,7 @@ const defaultState = {
 
 let state = loadState();
 const legacyState = structuredClone(state);
-const legacyPlan = DrawPlan.load();
 state = { employees: [], prizes: [], winners: [], selectedPrizeId: null };
-let cloudPlan = { enabled: false, assignments: [] };
 let cloudEvent = null;
 let cloudLoaded = false;
 let operator = false;
@@ -108,6 +108,13 @@ let pendingCloudEvent = null;
 let bootstrapping = false;
 let settingsRevision = null;
 let spinning = false;
+let spinningPrize = null;
+
+function latestResult() {
+  const last = state.winners.at(-1);
+  if (!last) return [];
+  return last.batchId ? state.winners.filter(w => w.batchId === last.batchId) : [last];
+}
 let toastTimer;
 let localPortraitUrls = new Map();
 let localPortraitFolderName = "";
@@ -141,8 +148,6 @@ function applyLanguage() {
   document.querySelector('meta[name="description"]').content = t("description");
   document.querySelectorAll("[data-i18n]").forEach(node => { node.textContent = t(node.dataset.i18n); });
   document.querySelectorAll("[data-i18n-html]").forEach(node => { node.innerHTML = t(node.dataset.i18nHtml); });
-  $("#operatorEmail").placeholder = t("emailPlaceholder");
-  $("#operatorPassword").placeholder = t("passwordPlaceholder");
   $("#languageBtn").textContent = currentLanguage === "vi" ? "中文" : "VI";
   $("#languageBtn").setAttribute("aria-label", t("languageLabel"));
   $("#fullscreenBtn").title = t("fullscreen");
@@ -190,7 +195,8 @@ function loadState() {
     const legacyBatchSize = clampBatchSize(parsed.batchSize || 1);
     parsed.prizes = parsed.prizes.map(prize => ({
       ...prize,
-      drawQuantity: Math.min(Math.max(1, Number(prize.quantity) || 1), clampBatchSize(prize.drawQuantity || legacyBatchSize))
+      drawQuantity: Math.min(Math.max(1, Number(prize.quantity) || 1), clampBatchSize(prize.drawQuantity || legacyBatchSize)),
+      drawSeconds: normalizeDrawSeconds(prize.drawSeconds)
     }));
     delete parsed.batchSize;
     return { ...structuredClone(defaultState), ...parsed };
@@ -198,27 +204,6 @@ function loadState() {
 }
 
 function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
-
-function plannedDraw(prize, randomIndex = () => 0) {
-  if (!prize) return [];
-  const count = Math.min(clampBatchSize(prize.drawQuantity), Math.max(0, prize.quantity - getPrizeDrawCount(prize.id)), getRemainingEmployees().length);
-  return DrawPlan.select(state, cloudPlan, prize, count, randomIndex);
-}
-
-function renderPlanStatus(prize) {
-  const node = $("#drawMode");
-  try {
-    const plan = cloudPlan;
-    if (plan.enabled && DrawPlan.validate(state, plan).length) throw Error("invalidPlan");
-    const reservedOnly = plan.enabled && prize && getPrizeDrawCount(prize.id) < prize.quantity && getRemainingEmployees().length > 0 && plannedDraw(prize).length === 0;
-    node.textContent = reservedOnly ? t("reservedOnly") : plan.enabled ? t("assignedMode") : "";
-    node.hidden = !plan.enabled;
-    return !reservedOnly;
-  } catch {
-    node.textContent = t("planError"); node.hidden = false;
-    return false;
-  }
-}
 
 function secureRandomIndex(length) {
   if (length <= 0) return -1;
@@ -242,7 +227,12 @@ function normalizeEmployees(text) {
   });
 }
 
+const approvedAvatars = new Map();
+let approvedPhotoVersions = {};
+
 function getAvatarUrl(person) {
+  const approved = approvedAvatars.get(CloudStore.photoCodeKey(person.code));
+  if (approved) return approved;
   const localAvatar = localPortraitUrls.get(String(person?.code || "").trim().toLocaleUpperCase("vi"));
   if (localAvatar) return localAvatar;
   return person.avatar || `test-portraits/${encodeURIComponent(person.code)}.jpg`;
@@ -264,6 +254,14 @@ function connectAvatarFallbacks(container, people) {
 }
 
 function renderDrawSlots(people = [], reveal = false, revealedCount = reveal ? people.length : 0) {
+  if (!people.length && !spinning) {
+    const result = latestResult();
+    if (result.length) {
+      elements.displayLabel.textContent = t("congratulations", { count: result.length, prize: translatedPrizeName(result[0].prizeName) });
+      return renderDrawSlots(result, true);
+    }
+    elements.displayLabel.textContent = t("luckyAvatar");
+  }
   const idle = !people.length;
   if (idle) people = getRemainingEmployees().slice(0, getDrawCount());
   if (!people.length) {
@@ -312,10 +310,17 @@ function lockWinnerSlots(winners, previousCount, revealedCount) {
 }
 
 function getDrawCount() {
-  try { return plannedDraw(chooseAvailablePrize()).length; } catch { return 0; }
+  const prize = chooseAvailablePrize();
+  if (!prize) return 0;
+  return Math.min(clampBatchSize(prize.drawQuantity), Math.max(0, prize.quantity - getPrizeDrawCount(prize.id)), getRemainingEmployees().length);
 }
 
 function clampBatchSize(value) { return Math.min(10, Math.max(1, Number.parseInt(value, 10) || 1)); }
+
+function normalizeDrawSeconds(value) {
+  const seconds = Number(value);
+  return Number.isFinite(seconds * 10000) && seconds >= .1 ? seconds : 2;
+}
 
 const avatarLoads = new Map();
 function preloadAvatars(people) {
@@ -361,9 +366,19 @@ function render() {
   const remaining = getRemainingEmployees();
   const activePrize = chooseAvailablePrize();
   const allPrizesComplete = state.prizes.length > 0 && state.prizes.every(p => getPrizeDrawCount(p.id) >= p.quantity);
+  const result = latestResult();
+  const title = spinningPrize
+    ? t("spinningTitle", { prize: translatedPrizeName(spinningPrize.name) })
+    : result.length ? t("resultTitle", { prize: translatedPrizeName(result[0].prizeName) }) : "";
+  $("#drawControls").hidden = Boolean(title) || allPrizesComplete;
+  $("#drawComplete").hidden = !title && !allPrizesComplete;
+  const displayedPrize = spinningPrize || state.prizes.find(p => p.id === result[0]?.prizeId);
+  $("#drawComplete").textContent = displayedPrize && title
+    ? `${title} · ${getPrizeDrawCount(displayedPrize.id)}/${displayedPrize.quantity}`
+    : title || t("allDrawn");
   elements.batchSize.textContent = t("turnCount", { count: clampBatchSize(activePrize?.drawQuantity) });
   elements.prizeSelect.disabled = spinning || !cloudLoaded;
-  $("#settingsBtn").disabled = spinning || !cloudLoaded;
+  $("#settingsBtn").disabled = spinning || !cloudLoaded || !operator;
   elements.remainingCount.textContent = remaining.length;
   elements.totalEmployees.textContent = state.employees.length;
   elements.totalWinners.textContent = state.winners.length;
@@ -371,11 +386,11 @@ function render() {
   const progress = getTotalSlots() ? Math.min(100, Math.round((state.winners.length / getTotalSlots()) * 100)) : 0;
   elements.progressLabel.textContent = `${progress}%`;
   elements.progressBar.style.width = `${progress}%`;
-  elements.undoBtn.disabled = !state.winners.length || spinning || !cloudLoaded;
-  elements.clearResultsBtn.disabled = !state.winners.length || spinning || !cloudLoaded;
-  const planReady = renderPlanStatus(activePrize);
-  elements.drawBtn.disabled = spinning || !cloudLoaded || !cloudEvent?.plan || !remaining.length || !state.prizes.length || allPrizesComplete || !activePrize || !planReady;
-  elements.drawBtn.querySelector("span:nth-of-type(2)").textContent = allPrizesComplete ? t("completed") : t("drawNow");
+  elements.undoBtn.disabled = !state.winners.length || spinning || !cloudLoaded || !operator;
+  elements.clearResultsBtn.disabled = !state.winners.length || spinning || !cloudLoaded || !operator;
+  elements.drawBtn.disabled = spinning || !cloudLoaded || !cloudEvent?.program || !remaining.length || !state.prizes.length || allPrizesComplete || !activePrize;
+  elements.drawBtn.querySelector("span:nth-of-type(2)").textContent = allPrizesComplete ? t("allDrawn")
+    : activePrize ? t("drawPrize", { prize: translatedPrizeName(activePrize.name) }).toLocaleUpperCase(currentLanguage) : t("drawNow");
 
   elements.winnerList.innerHTML = state.winners.slice().reverse().map((winner, reverseIndex) => {
     const index = state.winners.length - reverseIndex;
@@ -414,6 +429,7 @@ function renderPrizeEditor(prizes) {
     <label class="prize-field prize-name-field"><span>${t("prizeName")}</span><input class="prize-name" value="${escapeHtml(translatedPrizeName(prize.name))}" aria-label="${t("prizeName")}" placeholder="${t("prizeName")}" /></label>
     <label class="prize-field"><span>${t("totalSlots")}</span><input class="prize-quantity" type="number" value="${prize.quantity}" min="1" max="999" aria-label="${t("totalSlots")}" /></label>
     <label class="prize-field"><span>${t("peoplePerTurn")}</span><input class="prize-draw-quantity" type="number" value="${prize.drawQuantity || 1}" min="1" max="10" aria-label="${t("peoplePerTurn")}" /></label>
+    <label class="prize-field"><span>${t("secondsPerPerson")}</span><input class="prize-draw-seconds" type="number" value="${normalizeDrawSeconds(prize.drawSeconds)}" min="0.1" step="any" required aria-label="${t("secondsPerPerson")}" /></label>
     <div class="prize-order-actions">
       <button class="move-prize move-up" type="button" aria-label="${t("moveUp")}" title="${t("moveUp")}">↑</button>
       <button class="move-prize move-down" type="button" aria-label="${t("moveDown")}" title="${t("moveDown")}">↓</button>
@@ -437,7 +453,8 @@ function collectDraftPrizes() {
     id: row.dataset.id,
     name: row.querySelector(".prize-name").value.trim(),
     quantity: Math.max(1, Number.parseInt(row.querySelector(".prize-quantity").value, 10) || 1),
-    drawQuantity: clampBatchSize(row.querySelector(".prize-draw-quantity").value)
+    drawQuantity: clampBatchSize(row.querySelector(".prize-draw-quantity").value),
+    drawSeconds: normalizeDrawSeconds(row.querySelector(".prize-draw-seconds").value)
   })).map(prize => ({
     ...prize,
     drawQuantity: Math.min(prize.quantity, prize.drawQuantity)
@@ -463,19 +480,20 @@ function updatePortraitFolderStatus() {
 }
 
 async function spin() {
-  if (spinning || !cloudEvent?.plan) return;
+  if (spinning || !cloudEvent?.program) return;
   const remaining = getRemainingEmployees();
   const prize = chooseAvailablePrize();
   if (!remaining.length || !prize || getPrizeDrawCount(prize.id) >= prize.quantity) return;
   const batchId = createId();
   const wonAt = new Date().toISOString();
   spinning = true;
+  spinningPrize = prize;
   render();
   let savedEvent;
   try {
     savedEvent = await CloudStore.draw(prize.id, batchId, wonAt, secureRandomIndex);
   } catch (error) {
-    spinning = false; pendingCloudEvent = null;
+    spinning = false; spinningPrize = null; pendingCloudEvent = null;
     elements.drawDisplay.classList.remove("spinning");
     render(); showToast(error.message || t("conflict")); return;
   }
@@ -487,11 +505,10 @@ async function spin() {
   elements.drawDisplay.classList.add("spinning");
   elements.displayLabel.textContent = t("choosing", { count: drawCount });
   renderDrawSlots(remaining.slice(0, drawCount));
-  await Promise.race([preloadAvatars(remaining), new Promise(resolve => setTimeout(resolve, 2500))]);
+  preloadAvatars(remaining);
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const firstRevealAt = reducedMotion ? 250 : 1800;
-  const revealInterval = reducedMotion ? 0 : 1400;
-  const duration = firstRevealAt + Math.max(0, drawCount - 1) * revealInterval + (reducedMotion ? 100 : 650);
+  const revealInterval = normalizeDrawSeconds(prize.drawSeconds) * 1000;
+  const duration = drawCount * revealInterval + (reducedMotion ? 100 : 650);
   const start = performance.now();
   let lastSwap = 0;
   let lastRevealedCount = 0;
@@ -500,12 +517,8 @@ async function spin() {
   await new Promise(resolve => {
     function frame(now) {
       const elapsed = now - start;
-      const interval = 45 + Math.pow(elapsed / duration, 3) * 270;
-      const revealedCount = elapsed < firstRevealAt
-        ? 0
-        : reducedMotion
-          ? drawCount
-          : Math.min(drawCount, Math.floor((elapsed - firstRevealAt) / revealInterval) + 1);
+      const interval = reducedMotion ? Infinity : 45 + Math.pow(elapsed / duration, 3) * 270;
+      const revealedCount = Math.min(drawCount, Math.floor(elapsed / revealInterval));
       const revealChanged = revealedCount !== lastRevealedCount;
       if (now - lastSwap > interval || revealChanged) {
         previews = previews.map((preview, index) => index < revealedCount
@@ -529,6 +542,7 @@ async function spin() {
 
   elements.drawDisplay.classList.remove("spinning");
   spinning = false;
+  spinningPrize = null;
   acceptCloudEvent(pendingCloudEvent?.revision >= savedEvent.revision ? pendingCloudEvent : savedEvent, false);
   pendingCloudEvent = null;
   elements.displayLabel.textContent = t("congratulations", { count: drawCount, prize: translatedPrizeName(prize.name).toLocaleUpperCase(currentLanguage === "zh" ? "zh-CN" : "vi") });
@@ -630,7 +644,7 @@ $("#exportBtn").addEventListener("click", exportCsv);
 elements.employeeInput.addEventListener("input", () => { updateEmployeeDraftCount(); updatePortraitFolderStatus(); });
 $("#loadSampleBtn").addEventListener("click", () => { elements.employeeInput.value = sampleEmployees.map(p => `${p.code}, ${p.name}`).join("\n"); updateEmployeeDraftCount(); updatePortraitFolderStatus(); });
 $("#addPrizeBtn").addEventListener("click", () => {
-  const prizes = collectDraftPrizes(); prizes.push({ id: createId(), name: t("newPrize", { count: prizes.length + 1 }), quantity: 1, drawQuantity: 1 }); renderPrizeEditor(prizes);
+  const prizes = collectDraftPrizes(); prizes.push({ id: createId(), name: t("newPrize", { count: prizes.length + 1 }), quantity: 1, drawQuantity: 1, drawSeconds: 2 }); renderPrizeEditor(prizes);
 });
 elements.prizeEditor.addEventListener("click", event => {
   const row = event.target.closest(".prize-row");
@@ -691,7 +705,6 @@ elements.settingsForm.addEventListener("submit", async event => {
     });
     acceptCloudEvent(saved);
     elements.settingsDialog.close(); renderDrawSlots();
-    elements.displayLabel.textContent = t("luckyAvatar");
     preloadAvatars(state.employees); showToast(t("saved"));
   } catch (error) { showToast(error.message || t("conflict")); }
 });
@@ -741,51 +754,53 @@ function acceptCloudEvent(event, refreshSlots = true) {
   if (!event?.program) return;
   cloudEvent = event;
   state = structuredClone(event.program);
-  cloudPlan = event.plan || { enabled: false, assignments: [] };
   cloudLoaded = true;
   if (operator) saveState();
   render();
   if (refreshSlots && !spinning) renderDrawSlots();
 }
 
-$("#authForm").addEventListener("submit", async event => {
-  event.preventDefault();
-  try {
-    await CloudStore.signIn($("#operatorEmail").value.trim(), $("#operatorPassword").value);
-    $("#operatorPassword").value = "";
-  } catch (error) { $("#authStatus").textContent = error.message; }
-});
-$("#signOutBtn").addEventListener("click", () => CloudStore.signOut());
-CloudStore.onAuth((user, authorized) => {
+const cloudStatus = $("#cloudStatus");
+CloudStore.onAuth((_user, authorized) => {
   operator = authorized;
-  $("#authForm").hidden = true;
-  $("#signOutBtn").hidden = true;
-  $("#authStatus").textContent = !cloudLoaded ? t("loadingCloud") : "";
+  cloudStatus.textContent = cloudLoaded ? "" : t("loadingCloud");
   render();
+});
+CloudStore.onPublishedPhotos(async versions => {
+  const refresh = Object.keys(versions).filter(key => versions[key] !== approvedPhotoVersions[key] || !approvedAvatars.has(key));
+  approvedPhotoVersions = versions;
+  for (const key of approvedAvatars.keys()) {
+    if (!versions[key]) approvedAvatars.delete(key);
+  }
+  await Promise.allSettled(refresh.map(async key => {
+    const photo = await CloudStore.getApprovedPhoto(decodeURIComponent(key));
+    if (approvedPhotoVersions[key] === versions[key] && photo) approvedAvatars.set(key, photo);
+  }));
+  if (cloudLoaded && !spinning) { render(); renderDrawSlots(); }
 });
 CloudStore.onEvent(async event => {
   if (spinning) { pendingCloudEvent = event; return; }
   if (!event?.program) {
     cloudLoaded = false; render();
-    $("#authStatus").textContent = operator ? t("loadingCloud") : t("setupNeeded");
+    cloudStatus.textContent = operator ? t("loadingCloud") : t("setupNeeded");
     if (operator && !bootstrapping) {
       bootstrapping = true;
       try {
-        acceptCloudEvent(await CloudStore.ensureInitialized({ ...legacyState, assignedMode: legacyPlan.enabled }, legacyPlan));
-        $("#authStatus").textContent = "";
+        acceptCloudEvent(await CloudStore.ensureInitialized(legacyState));
+        cloudStatus.textContent = "";
       }
-      catch (error) { $("#authStatus").textContent = error.message; }
+      catch (error) { cloudStatus.textContent = error.message; }
       finally { bootstrapping = false; }
     }
     return;
   }
   acceptCloudEvent(event);
   if (elements.settingsDialog.open && settingsRevision !== event.revision) showToast(t("conflict"));
-  $("#authStatus").textContent = "";
+  cloudStatus.textContent = "";
 });
 CloudStore.onError(error => {
   cloudLoaded = false; render();
-  $("#authStatus").textContent = `${t("cloudError")}: ${error.message}`;
+  cloudStatus.textContent = `${t("cloudError")}: ${error.message}`;
 });
 
 initFallingBlossoms();

@@ -5,7 +5,7 @@ const result = document.querySelector('#result');
 document.querySelector('#draw').onload = async function () {
   const win = this.contentWindow;
   await new Promise(resolve => setTimeout(resolve, 3500));
-  const status = win.document.querySelector('#authStatus').textContent;
+  const status = win.document.querySelector('#cloudStatus').textContent;
   let database = 'not loaded';
   try {
     const snapshot = await win.firebase.database().ref('program').once('value');

@@ -9,8 +9,8 @@ const api = load(path.join("hosting", "api"));
 const { Client } = load("apiv2");
 const { hostingApiOrigin } = load("api");
 
-const project = "xoso-51369";
-const site = "xoso-51369";
+const project = "vongquaymaymandien";
+const site = "vongquaymaymandien";
 
 async function main() {
   const account = auth.getProjectDefaultAccount(process.cwd());

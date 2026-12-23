@@ -20,7 +20,7 @@
       type="image/svg+xml"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2307111f'/%3E%3Cpath d='M32 9l5.8 13.2L52 24l-10.6 9.5L44.3 48 32 40.7 19.7 48l2.9-14.5L12 24l14.2-1.8z' fill='%23ffcc4d'/%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="styles.css?v=tet-22" />
+    <link rel="stylesheet" href="styles.css?v=tet-30" />
   </head>
   <body>
     <div class="petal-layer" id="petalLayer" aria-hidden="true"></div>
@@ -51,14 +51,7 @@
           </button>
         </div>
       </header>
-      <form id="authForm" class="operator-auth" hidden>
-        <span data-i18n="signInToDraw">Đăng nhập quản trị để quay hoặc sửa dữ liệu</span>
-        <input id="operatorEmail" type="email" required autocomplete="username" placeholder="Email quản trị" />
-        <input id="operatorPassword" type="password" required autocomplete="current-password" placeholder="Mật khẩu" />
-        <button type="submit" data-i18n="signIn">Đăng nhập</button>
-      </form>
-      <div id="authStatus" class="auth-status" role="status"></div>
-      <button id="signOutBtn" type="button" hidden data-i18n="signOut">Đăng xuất</button>
+      <div id="cloudStatus" class="cloud-status" role="status"></div>
 
       <main>
         <section class="draw-stage" aria-labelledby="stageTitle">
@@ -68,17 +61,17 @@
           <div class="stage-glow glow-two"></div>
           <h1 id="stageTitle" class="company-title" data-i18n="companyTitle">Cable Tự Động Hóa</h1>
           <div class="eyebrow"><span></span><b data-i18n="luckySpring">KHAI XUÂN MAY MẮN</b><span></span></div>
-          <div class="draw-controls">
+          <h2 id="drawComplete" class="draw-title" hidden aria-live="polite"></h2>
+          <div id="drawControls" class="draw-controls">
             <div class="prize-picker-wrap">
               <select id="prizeSelect" aria-label="Chọn giải thưởng"></select>
             </div>
             <div class="batch-picker" aria-label="Số người quay mỗi lượt của giải đang chọn">
-              <span data-i18n="drawing">Đang quay</span>
+              <span data-i18n="drawing">Sắp quay</span>
               <strong id="batchSize">1 người/lượt</strong>
             </div>
           </div>
           <div class="draw-display" id="drawDisplay" aria-live="polite">
-            <p id="drawMode" class="draw-mode" hidden></p>
             <div class="display-label" id="displayLabel">ẢNH ĐẠI DIỆN MAY MẮN</div>
             <div class="draw-slots" id="drawSlots"></div>
           </div>
@@ -137,7 +130,7 @@
             <p class="section-kicker" data-i18n="programSettings">CẤU HÌNH CHƯƠNG TRÌNH</p>
             <h2 data-i18n="drawSettings">Thiết lập vòng quay</h2>
           </div>
-          <button class="close-button" value="cancel" aria-label="Đóng" type="submit">×</button>
+          <button class="close-button" value="cancel" aria-label="Đóng" type="submit" formnovalidate>×</button>
         </div>
 
         <div class="settings-grid">
@@ -163,7 +156,7 @@
               <div><span class="step">02</span><h3 data-i18n="prizes">Các giải thưởng</h3></div>
               <button class="add-prize-button" id="addPrizeBtn" type="button" data-i18n="addPrize">+ Thêm giải</button>
             </div>
-            <p class="field-hint" data-i18n="prizeHint">Mỗi giải có tổng số suất và số người được chọn trong một lượt riêng. Hệ thống tự giảm số người ở lượt cuối nếu số suất còn lại ít hơn.</p>
+            <p class="field-hint" data-i18n="prizeHint">Mỗi giải có tổng số suất, số người/lượt và thời gian quay cho mỗi người (giây). Hệ thống tự giảm số người ở lượt cuối nếu số suất còn lại ít hơn.</p>
             <div class="prize-editor" id="prizeEditor"></div>
           </section>
         </div>
@@ -171,7 +164,7 @@
         <div class="dialog-footer">
           <button class="danger-link" id="resetBtn" type="button" data-i18n="resetData">Xóa toàn bộ dữ liệu</button>
           <div>
-            <button class="cancel-button" value="cancel" type="submit" data-i18n="cancel">Hủy</button>
+            <button class="cancel-button" value="cancel" type="submit" formnovalidate data-i18n="cancel">Hủy</button>
             <button class="save-button" id="saveSettingsBtn" value="default" type="submit" data-i18n="saveSettings">Lưu thiết lập</button>
           </div>
         </div>
@@ -185,8 +178,7 @@
     <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-database-compat.js"></script>
-    <script src="cloud.js?v=5"></script>
-  <script src="draw-plan.js?v=2"></script>
-  <script src="app.js?v=tet-27"></script>
+    <script src="cloud.js?v=11"></script>
+  <script src="app.js?v=tet-36"></script>
   </body>
 </html>

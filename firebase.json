@@ -12,13 +12,11 @@
       }
     ],
     "redirects": [
-      { "source": "/index.html", "destination": "/", "type": 301 },
-      { "source": "/admin.html", "destination": "/admin", "type": 301 }
+      { "source": "/index.html", "destination": "/", "type": 301 }
     ],
     "rewrites": [
-      { "source": "/admin", "destination": "/admin.html" },
-      { "source": "/admin/", "destination": "/admin.html" },
-      { "source": "**", "destination": "/index.html" }
+      { "source": "/upload", "destination": "/upload.html" },
+      { "source": "/upload/", "destination": "/upload.html" }
     ]
   }
 }
